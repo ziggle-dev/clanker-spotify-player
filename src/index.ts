@@ -25,14 +25,14 @@ export default createTool()
   .name('Spotify Player')
   .description('Search for songs on Spotify and open them in the Spotify app')
   .category(ToolCategory.Utility)
-  .capabilities(ToolCapability.Network, ToolCapability.SystemExecute)
+  .capabilities(ToolCapability.NetworkAccess, ToolCapability.SystemExecute)
   .tags('spotify', 'music', 'player', 'entertainment', 'api')
   .stringArg('query', 'The song name, artist, or search query', { required: true })
   .stringArg('clientId', 'Spotify API Client ID (optional - uses public API if not provided)', { required: false })
   .stringArg('clientSecret', 'Spotify API Client Secret (optional - uses public API if not provided)', { required: false })
-  .numberArg('limit', 'Number of results to display (default: 5)', { required: false, defaultValue: 5 })
-  .booleanArg('openFirst', 'Automatically open the first result', { required: false, defaultValue: false })
-  .booleanArg('showUrl', 'Show Spotify URLs in results', { required: false, defaultValue: false })
+  .numberArg('limit', 'Number of results to display (default: 5)', { required: false, default: 5 })
+  .booleanArg('openFirst', 'Automatically open the first result', { required: false, default: false })
+  .booleanArg('showUrl', 'Show Spotify URLs in results', { required: false, default: false })
   .execute(async (args, context) => {
     const { query, clientId, clientSecret, limit = 5, openFirst = false, showUrl = false } = args;
 
@@ -41,7 +41,7 @@ export default createTool()
 
       // If credentials are provided, get an access token
       if (clientId && clientSecret) {
-        context.print('Authenticating with Spotify API...');
+        // Authenticating with Spotify API
         
         const credentials = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
         
@@ -66,14 +66,14 @@ export default createTool()
         }
       }
 
-      context.print(`Searching for: "${query}"...`);
+      // Searching for the query
 
       // Search for tracks
       const searchUrl = 'https://api.spotify.com/v1/search';
       const searchParams = {
         q: query,
         type: 'track',
-        limit: Math.min(limit, 50)
+        limit: Math.min(limit as number, 50)
       };
 
       const headers: any = {};
@@ -176,19 +176,19 @@ export default createTool()
   })
   .examples([
     {
-      args: { query: 'Bohemian Rhapsody Queen' },
+      arguments: { query: 'Bohemian Rhapsody Queen' },
       description: 'Search for Bohemian Rhapsody by Queen'
     },
     {
-      args: { query: 'taylor swift', limit: 10 },
+      arguments: { query: 'taylor swift', limit: 10 },
       description: 'Search for Taylor Swift songs, show 10 results'
     },
     {
-      args: { query: 'jazz piano', openFirst: true },
+      arguments: { query: 'jazz piano', openFirst: true },
       description: 'Search for jazz piano and open the first result'
     },
     {
-      args: { 
+      arguments: { 
         query: 'classical music',
         clientId: 'your_client_id',
         clientSecret: 'your_client_secret'
