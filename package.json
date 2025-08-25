@@ -1,0 +1,40 @@
+{
+  "name": "clanker-spotify-player",
+  "version": "1.0.0",
+  "description": "A Clanker tool for searching and playing songs on Spotify",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "echo \"No tests configured\"",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "clanker",
+    "spotify",
+    "music",
+    "player",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@ziggler/clanker": "^0.2.6",
+    "axios": "^1.6.2",
+    "open": "^10.0.0"
+  },
+  "peerDependencies": {
+    "ink": "^5.0.0",
+    "react": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  },
+  "clanker": {
+    "category": "utility",
+    "capabilities": ["network", "system-execute"],
+    "tags": ["spotify", "music", "player", "entertainment", "api"],
+    "minVersion": "0.2.0"
+  }
+}
